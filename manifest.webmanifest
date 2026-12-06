@@ -1,0 +1,9 @@
+{
+  "name": "Minha primeira vaga em TI",
+  "short_name": "Primeira vaga TI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6f8",
+  "theme_color": "#142c45",
+  "description": "Plano de estudos e carreira para a primeira vaga em TI."
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#142c45">
+<meta name="description" content="Plano de estudos e carreira para conquistar a primeira vaga em TI em 2027.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Minha primeira vaga em TI</title>
+<style>
+:root{--navy:#142c45;--blue:#244967;--green:#159b69;--bg:#f3f6f8;--card:#fff;--text:#182532;--muted:#667684;--line:#e3e9ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#142c45,#285475);color:#fff;padding:25px 18px 22px;border-radius:0 0 24px 24px}
+.wrap{max-width:760px;margin:auto}header .tag{font-size:12px;font-weight:700;letter-spacing:.12em;color:#b8d6e9}h1{font-size:27px;line-height:1.12;margin:9px 0}header p{margin:8px 0 17px;color:#d9e7f0;font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#ffffff18;border:1px solid #ffffff22;padding:12px;border-radius:14px}.stat b{display:block;font-size:24px}.stat span{font-size:12px;color:#d9e7f0}
+.progress{height:8px;background:#ffffff30;border-radius:9px;overflow:hidden;margin-top:12px}.progress i{display:block;height:100%;background:#5be0a5;width:0;transition:width .2s}
+nav{position:sticky;top:0;z-index:5;background:#f3f6f8ee;backdrop-filter:blur(10px);display:flex;gap:6px;padding:10px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav button{border:0;border-radius:11px;background:#e6edf2;color:#294257;padding:10px 13px;font-weight:650;white-space:nowrap}nav button.active{background:var(--navy);color:white}
+main{padding:16px 13px 40px}.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 13px;box-shadow:0 2px 8px #142c4508}
+h2{font-size:20px;margin:3px 0 5px}h3{font-size:16px;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;margin:0 0 13px}
+.item{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #edf1f4}.item:last-child{border-bottom:0}.item input{width:19px;height:19px;margin:2px 0 0;accent-color:var(--green);flex:none}.item label{flex:1;font-size:14px}.item small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.pill{display:inline-block;background:#e8f5ef;color:#16764f;padding:4px 8px;border-radius:99px;font-size:11px;font-weight:700;margin-bottom:8px}
+.project{border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0}.project p{font-size:13px;color:var(--muted);margin:5px 0 10px}.project .tech{font-size:12px;color:#315b78;font-weight:650}
+.keyword{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #edf1f4;font-size:14px}.keyword button,.action{border:1px solid var(--line);background:#fff;color:#244967;border-radius:9px;padding:7px 10px;font-weight:650}
+.btn{display:inline-block;background:var(--navy);color:#fff;border:0;border-radius:11px;padding:11px 14px;font-weight:700;text-decoration:none}.btn.secondary{background:#e9eff4;color:#244967}
+.note{background:#eef6fb;border-left:3px solid #4c8db4;padding:11px 12px;border-radius:8px;font-size:13px;color:#35566d}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 18px 28px}
+@media(min-width:650px){header{padding:30px 24px}main{padding:20px 18px 50px}nav{justify-content:center}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="tag">PLANO 2027 · CARREIRA EM TECNOLOGIA</div>
+  <h1>Minha primeira vaga em TI</h1>
+  <p>Um passo de cada vez: estudar, praticar, criar projetos e se candidatar.</p>
+  <div class="stats">
+    <div class="stat"><b id="studyCount">0%</b><span>Trilha de estudos</span></div>
+    <div class="stat"><b id="projectCount">0/4</b><span>Projetos concluídos</span></div>
+  </div>
+  <div class="progress"><i id="progressBar"></i></div>
+</div></header>
+<nav>
+  <button class="active" data-tab="inicio">Início</button>
+  <button data-tab="estudos">Estudos</button>
+  <button data-tab="projetos">Projetos</button>
+  <button data-tab="linkedin">LinkedIn</button>
+  <button data-tab="vagas">Vagas</button>
+</nav>
+<main class="wrap">
+<section class="panel active" id="inicio">
+  <div class="card"><h2>Seu plano de ação</h2><p class="sub">Marque as tarefas conforme concluir. O progresso fica salvo neste aparelho.</p>
+    <h3>Rotina diária</h3>
+    <div id="dailyList"></div>
+    <button class="action" id="resetDaily">Reiniciar tarefas diárias</button>
+  </div>
+  <div class="card"><h3>Metas da semana</h3><div id="weeklyList"></div><button class="action" id="resetWeekly">Reiniciar metas semanais</button></div>
+  <div class="note">Sugestão: estude de 2 a 3 horas quando possível. Em dias corridos, faça uma parte menor e mantenha a continuidade.</div>
+</section>
+<section class="panel" id="estudos">
+  <div class="card"><h2>Trilha de estudos</h2><p class="sub">Siga a ordem. Avance quando conseguir praticar cada assunto.</p><div id="studyList"></div></div>
+  <div class="note">Ordem recomendada: terminar o Discover, reforçar JavaScript, aprender Git/GitHub, começar C# e .NET e depois avançar para React e APIs.</div>
+</section>
+<section class="panel" id="projetos">
+  <div class="card"><h2>Projetos para o GitHub</h2><p class="sub">Faça um projeto por vez. Entenda o código e consiga explicar como funciona.</p><div id="projectsList"></div></div>
+  <div class="card"><h3>Antes de publicar</h3>
+    <div class="item"><input type="checkbox" class="persist" data-key="pub1"><label>O projeto está funcionando.</label></div>
+    <div class="item"><input type="checkbox" class="persist" data-key="pub2"><label>O código está organizado.</label></div>
+    <div class="item"><input type="checkbox" class="persist" data-key="pub3"><label>Escrevi um README explicando o projeto.</label></div>
+    <div class="item"><input type="checkbox" class="persist" data-key="pub4"><label>Adicionei imagens e instruções para executar.</label></div>
+  </div>
+</section>
+<section class="panel" id="linkedin">
+  <div class="card"><h2>LinkedIn: rotina simples</h2><p class="sub">Reserve 15 a 20 minutos por dia.</p>
+    <div class="item"><input type="checkbox" class="persist" data-key="li1"><label>Seguir ou conectar com 3 profissionais relevantes.</label></div>
+    <div class="item"><input type="checkbox" class="persist" data-key="li2"><label>Interagir com 2 publicações da área.</label></div>
+    <div class="item"><input type="checkbox" class="persist" data-key="li3"><label>Verificar vagas e responder mensagens.</label></div>
+    <h3 style="margin-top:15px">Palavras-chave para encontrar recrutadores</h3>
+    <div id="recruiterKeywords"></div>
+    <h3 style="margin-top:17px">Profissionais e tecnologias para seguir</h3>
+    <div id="techKeywords"></div>
+    <h3 style="margin-top:17px">Ideias de publicações</h3>
+    <ul style="font-size:14px;padding-left:20px"><li>Mostrar algo que aprendeu.</li><li>Compartilhar um projeto que desenvolveu.</li><li>Contar como resolveu um problema de programação.</li></ul>
+    <p class="sub">Duas publicações por semana já são um bom começo. Priorize conteúdo verdadeiro e projetos próprios.</p>
+  </div>
+</section>
+<section class="panel" id="vagas">
+  <div class="card"><h2>Pesquisar oportunidades</h2><p class="sub">Comece a acompanhar vagas desde já. Candidate-se às que combinam com o que você já sabe.</p>
+    <div id="jobKeywords"></div>
+  </div>
+  <div class="card"><h3>Sites para procurar vagas</h3>
+    <p><a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener">LinkedIn Jobs ↗</a></p>
+    <p><a href="https://www.gupy.io/" target="_blank" rel="noopener">Gupy ↗</a></p>
+    <p><a href="https://programathor.com.br/" target="_blank" rel="noopener">Programathor ↗</a></p>
+    <p><a href="https://br.indeed.com/" target="_blank" rel="noopener">Indeed ↗</a></p>
+  </div>
+  <div class="card"><h3>Meta semanal</h3>
+    <div class="item"><input type="checkbox" class="persist" data-key="job1"><label>Pesquisar vagas de estágio e júnior.</label></div>
+    <div class="item"><input type="checkbox" class="persist" data-key="job2"><label>Enviar candidaturas compatíveis.</label></div>
+    <div class="item"><input type="checkbox" class="persist" data-key="job3"><label>Treinar perguntas de entrevista.</label></div>
+    <div class="item"><input type="checkbox" class="persist" data-key="job4"><label>Anotar requisitos que aparecem nas vagas.</label></div>
+  </div>
+</section>
+</main>
+<footer>Seu progresso é salvo neste navegador. Continue um passo de cada vez. 🚀</footer>
+<script>
+const sections=[
+["Rocketseat Discover",["Finalizar o Discover","Revisar HTML e CSS","Estudar JavaScript","Praticar lógica de programação"]],
+["C# e .NET",["Aprender fundamentos de C#","Estudar métodos, classes e objetos","Aprender orientação a objetos","Estudar banco de dados","Começar .NET e ASP.NET Core"]],
+["Ferramentas e Front-end",["Aprender Git","Organizar o GitHub","Aprender React","Estudar SQL"]]
+];
+const daily=["Estudar programação","Praticar código sem copiar a aula","Trabalhar em um projeto","Adicionar ou seguir profissionais no LinkedIn","Interagir com publicações da área","Pesquisar oportunidades"];
+const weekly=["Publicar 2 atualizações no LinkedIn","Revisar projetos no GitHub","Pesquisar vagas de estágio e júnior","Enviar candidaturas compatíveis","Treinar entrevistas ou exercícios técnicos"];
+const projects=[
+["Portfólio pessoal","HTML, CSS e JavaScript","Apresente você, seus conhecimentos, projetos e contatos."],
+["Lista de tarefas","JavaScript","Adicionar, editar, excluir, concluir e filtrar tarefas."],
+["Sistema de cadastro","C#","Cadastrar, editar, excluir e listar clientes."],
+["API de gerenciamento","C#, .NET e SQL","Criar uma API com operações de cadastro e documentação."]
+];
+const recruiter=["Tech Recruiter","IT Recruiter","Talent Acquisition","Tech Talent Acquisition","Recrutador de Tecnologia","Recrutador de TI","RH Tech","People & Talent","Analista de Recrutamento e Seleção TI"];
+const tech=["Desenvolvedor C#","Desenvolvedor .NET","Desenvolvedor JavaScript","Tech Lead .NET","Software Engineer","Empresas de tecnologia","Fábricas de software"];
+const jobs=["Estágio em Desenvolvimento de Software","Estágio em Programação","Desenvolvedor C# Júnior","Desenvolvedor .NET Júnior","Desenvolvedor Front-end Júnior","Programador Júnior"];
+const get=k=>localStorage.getItem("ti_"+k)==="1";
+const set=(k,v)=>localStorage.setItem("ti_"+k,v?"1":"0");
+function checkbox(key,label){return `<div class="item"><input type="checkbox" data-key="${key}" ${get(key)?"checked":""}><label>${label}</label></div>`}
+function render(){
+ document.getElementById("dailyList").innerHTML=daily.map((x,i)=>checkbox("daily"+i,x)).join("");
+ document.getElementById("weeklyList").innerHTML=weekly.map((x,i)=>checkbox("weekly"+i,x)).join("");
+ document.getElementById("studyList").innerHTML=sections.map((s,i)=>`<div style="margin:15px 0"><span class="pill">${i+1}. ${s[0]}</span>${s[1].map((x,j)=>checkbox("study"+i+"_"+j,x)).join("")}</div>`).join("");
+ document.getElementById("projectsList").innerHTML=projects.map((p,i)=>`<div class="project"><span class="pill">Projeto ${i+1}</span><h3>${p[0]}</h3><div class="tech">${p[1]}</div><p>${p[2]}</p>${checkbox("project"+i,"Marcar como concluído")}</div>`).join("");
+ const keywordList=(arr,prefix)=>arr.map((x,i)=>`<div class="keyword"><span>${x}</span><button onclick="copyText('${x.replace(/'/g,"\\'")}')">Copiar</button></div>`).join("");
+ document.getElementById("recruiterKeywords").innerHTML=keywordList(recruiter);
+ document.getElementById("techKeywords").innerHTML=keywordList(tech);
+ document.getElementById("jobKeywords").innerHTML=keywordList(jobs);
+ document.querySelectorAll('input[type="checkbox"][data-key]').forEach(el=>el.addEventListener("change",()=>{set(el.dataset.key,el.checked);updateStats()}));
+ updateStats();
+}
+function updateStats(){
+ const keys=sections.flatMap((s,i)=>s[1].map((_,j)=>"study"+i+"_"+j));
+ const done=keys.filter(get).length;
+ document.getElementById("studyCount").textContent=Math.round(done/keys.length*100)+"%";
+ document.getElementById("progressBar").style.width=(done/keys.length*100)+"%";
+ const pd=projects.filter((_,i)=>get("project"+i)).length;
+ document.getElementById("projectCount").textContent=pd+"/4";
+}
+window.copyText=async t=>{try{await navigator.clipboard.writeText(t);alert("Copiado: "+t)}catch(e){prompt("Copie o texto:",t)}};
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));window.scrollTo({top:0,behavior:"smooth"})}));
+document.getElementById("resetDaily").onclick=()=>{daily.forEach((_,i)=>set("daily"+i,false));render()};
+document.getElementById("resetWeekly").onclick=()=>{weekly.forEach((_,i)=>set("weekly"+i,false));render()};
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
